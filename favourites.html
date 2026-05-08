@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favourites — ChronoVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .fav-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .fav-total {
+      font-family: var(--ff-accent);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white-40);
+    }
+    .fav-total span { color: var(--gold); font-size: 1.1rem; font-family: var(--ff-display); }
+
+    .btn-clear {
+      font-family: var(--ff-accent);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border: 1px solid rgba(220,50,50,0.3);
+      border-radius: 2px;
+      background: transparent;
+      color: rgba(220,50,50,0.6);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-clear:hover { border-color: rgba(220,50,50,0.7); color: rgba(220,50,50,0.9); background: rgba(220,50,50,0.08); }
+
+    .fav-total-price {
+      padding: 28px 36px;
+      background: var(--glass);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .total-label {
+      font-family: var(--ff-accent);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--white-40);
+      margin-bottom: 6px;
+    }
+    .total-value {
+      font-family: var(--ff-display);
+      font-size: 2.4rem;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .total-note {
+      font-size: 0.8rem;
+      color: var(--white-40);
+      max-width: 300px;
+      line-height: 1.6;
+    }
+
+    .fav-empty-icon { font-size: 4rem; color: rgba(201,168,76,0.15); margin-bottom: 24px; display:block; }
+    .share-fav {
+      display: flex;
+      gap: 12px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+<div class="loader"><div class="loader-logo">ChronoVault</div><div class="loader-bar"></div></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="collection.html" class="nav-link">Collection</a>
+    <a href="brands.html" class="nav-link">Brands</a>
+  </div>
+  <a href="index.html" class="nav-logo">Chrono<span>Vault</span></a>
+  <div class="nav-right">
+    <a href="story.html" class="nav-link">Story</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <button class="nav-icon-btn search-btn"><i class="fas fa-search"></i></button>
+    <a href="favourites.html" class="nav-icon-btn" style="border-color:var(--gold-border);color:var(--gold)">
+      <i class="fas fa-heart"></i>
+      <span class="fav-count">0</span>
+    </a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <button class="mobile-nav-close"><i class="fas fa-times"></i></button>
+  <a href="collection.html" class="nav-link">Collection</a>
+  <a href="brands.html" class="nav-link">Brands</a>
+  <a href="story.html" class="nav-link">Story</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="favourites.html" class="nav-link">Favourites</a>
+</div>
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" class="search-input" placeholder="Search watches, brands…">
+    <button class="search-close"><i class="fas fa-times"></i></button>
+    <p class="search-hint">Press Enter to search · Esc to close</p>
+  </div>
+</div>
+
+<!-- Favourites Content -->
+<div class="favourites-wrap">
+  <div class="favourites-inner">
+
+    <!-- Page title -->
+    <div style="margin-bottom:48px">
+      <div class="section-label" style="margin-bottom:12px">Your Vault</div>
+      <h1 class="section-title" style="font-size:clamp(2rem,4vw,3.5rem)">My <em>Favourites</em></h1>
+    </div>
+
+    <!-- Empty State -->
+    <div class="fav-empty" id="fav-empty" style="display:none">
+      <i class="far fa-heart fav-empty-icon"></i>
+      <h2>Your vault is empty</h2>
+      <p>You haven't saved any watches yet. Browse the collection and tap the <i class="far fa-heart" style="color:var(--gold)"></i> on any watch to save it here.</p>
+      <a href="collection.html" class="btn-primary"><span>Browse Collection</span></a>
+    </div>
+
+    <!-- Loaded State -->
+    <div id="fav-loaded" style="display:none">
+      <div class="fav-header-bar">
+        <div class="fav-total">
+          <span id="fav-count-display">0</span> &nbsp;watches saved
+        </div>
+        <button class="btn-clear" onclick="clearAllFavourites()">
+          <i class="fas fa-trash-alt" style="margin-right:6px"></i> Clear All
+        </button>
+      </div>
+
+      <!-- Total value bar -->
+      <div class="fav-total-price">
+        <div>
+          <div class="total-label">Combined Collection Value</div>
+          <div class="total-value" id="fav-total-price">$0</div>
+        </div>
+        <div class="total-note">Prices reflect current retail or pre-owned market valuations. Contact us for acquisition assistance.</div>
+        <a href="contact.html" class="btn-ghost">Get Buying Advice</a>
+      </div>
+
+      <!-- Watches Grid -->
+      <div class="collection-watch-grid" id="fav-grid"></div>
+
+      <!-- Share Section -->
+      <div style="margin-top:60px;padding-top:40px;border-top:1px solid var(--glass-border)">
+        <div class="section-label" style="margin-bottom:16px">Share Your Selection</div>
+        <p style="color:var(--white-70);font-size:0.9rem;margin-bottom:20px">Let others know about your taste in fine timepieces.</p>
+        <div class="share-fav">
+          <button onclick="copyShareLink()" class="btn-ghost" style="display:flex;align-items:center;gap:8px">
+            <i class="fas fa-link"></i> Copy Link
+          </button>
+          <a href="#" class="btn-ghost" style="display:flex;align-items:center;gap:8px">
+            <i class="fab fa-whatsapp"></i> Share via WhatsApp
+          </a>
+          <a href="#" class="btn-ghost" style="display:flex;align-items:center;gap:8px">
+            <i class="fab fa-instagram"></i> Share on Instagram
+          </a>
+        </div>
+        <p id="copy-toast" style="display:none;color:var(--gold);font-family:var(--ff-accent);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;margin-top:12px">
+          <i class="fas fa-check-circle"></i> &nbsp;Link copied to clipboard!
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modal-overlay" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-img"><img src="" alt=""></div>
+    <div class="modal-body">
+      <div class="modal-brand"></div>
+      <div class="modal-name"></div>
+      <div class="modal-ref"></div>
+      <div class="modal-price"></div>
+      <div class="modal-divider"></div>
+      <div class="modal-specs"></div>
+      <div class="modal-divider"></div>
+      <p class="modal-desc"></p>
+      <div class="modal-divider"></div>
+      <div style="font-family:'Montserrat',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Where to Buy</div>
+      <div class="buy-links"></div>
+      <div class="modal-divider"></div>
+      <div style="font-family:'Montserrat',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Reviews</div>
+      <div class="reviews"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">ChronoVault</div>
+      <p class="footer-tagline">A sanctuary for the world's finest mechanical timepieces.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="collection.html" class="footer-link">Collection</a>
+        <a href="brands.html" class="footer-link">Brands</a>
+        <a href="story.html" class="footer-link">Story</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Brands</div>
+      <div class="footer-links">
+        <a href="brands.html#omega" class="footer-link">Omega</a>
+        <a href="brands.html#rolex" class="footer-link">Rolex</a>
+        <a href="brands.html#richard-mille" class="footer-link">Richard Mille</a>
+        <a href="brands.html#patek" class="footer-link">Patek Philippe</a>
+        <a href="brands.html#tag-heuer" class="footer-link">TAG Heuer</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-links">
+        <a href="contact.html" class="footer-link">Get in Touch</a>
+        <a href="mailto:hello@chronovault.com" class="footer-link">hello@chronovault.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 ChronoVault · All Rights Reserved</span>
+  </div>
+</footer>
+
+<script src="js/watches-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderFavourites() {
+    const favs = getFavourites();
+    const empty  = document.getElementById('fav-empty');
+    const loaded = document.getElementById('fav-loaded');
+    const grid   = document.getElementById('fav-grid');
+    const countEl = document.getElementById('fav-count-display');
+    const totalEl = document.getElementById('fav-total-price');
+
+    if (favs.length === 0) {
+      empty.style.display  = 'block';
+      loaded.style.display = 'none';
+      return;
+    }
+
+    empty.style.display  = 'none';
+    loaded.style.display = 'block';
+
+    const watches = favs.map(id => watchesData.find(w => w.id === id)).filter(Boolean);
+    const total   = watches.reduce((sum, w) => sum + w.price, 0);
+
+    countEl.textContent = watches.length;
+    totalEl.textContent = '$' + total.toLocaleString();
+
+    grid.innerHTML = watches.map(w => buildWatchCard(w)).join('');
+
+    // stagger animate
+    grid.querySelectorAll('.watch-card').forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = `opacity 0.5s ease ${i * 0.07}s, transform 0.5s ease ${i * 0.07}s`;
+      requestAnimationFrame(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+    });
+  }
+
+  function clearAllFavourites() {
+    if (confirm('Remove all favourites from your vault?')) {
+      localStorage.removeItem('cv_favourites');
+      updateFavCount();
+      renderFavourites();
+    }
+  }
+
+  function copyShareLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const toast = document.getElementById('copy-toast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    });
+  }
+
+  // Re-render whenever the page is shown (handles fav toggles from other pages)
+  renderFavourites();
+</script>
+</body>
+</html>

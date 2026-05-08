@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collection — ChronoVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader">
+  <div class="loader-logo">ChronoVault</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="collection.html" class="nav-link" style="color:var(--gold)">Collection</a>
+    <a href="brands.html" class="nav-link">Brands</a>
+  </div>
+  <a href="index.html" class="nav-logo">Chrono<span>Vault</span></a>
+  <div class="nav-right">
+    <a href="story.html" class="nav-link">Story</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <button class="nav-icon-btn search-btn" title="Search"><i class="fas fa-search"></i></button>
+    <a href="favourites.html" class="nav-icon-btn" title="Favourites">
+      <i class="far fa-heart"></i>
+      <span class="fav-count">0</span>
+    </a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <button class="mobile-nav-close"><i class="fas fa-times"></i></button>
+  <a href="collection.html" class="nav-link">Collection</a>
+  <a href="brands.html" class="nav-link">Brands</a>
+  <a href="story.html" class="nav-link">Story</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="favourites.html" class="nav-link">Favourites</a>
+</div>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" class="search-input" placeholder="Search watches, brands…">
+    <button class="search-close"><i class="fas fa-times"></i></button>
+    <p class="search-hint">Press Enter to search · Esc to close</p>
+  </div>
+</div>
+
+<!-- Page Header -->
+<div class="page-header" data-text="COLLECTION">
+  <div class="section-label" style="justify-content:center;margin-bottom:12px">50 Timepieces</div>
+  <h1 class="section-title" style="font-size:clamp(2.5rem,5vw,4.5rem)">The <em>Collection</em></h1>
+  <p style="color:var(--white-70);max-width:540px;margin:16px auto 0;line-height:1.8;font-size:0.95rem">Five legendary maisons. Fifty masterpieces. Each watch a chapter in the unfolding story of mechanical horology.</p>
+</div>
+
+<!-- Filters -->
+<div class="collection-filters">
+  <button class="filter-btn active" data-filter="all">All Brands</button>
+  <button class="filter-btn" data-filter="Omega">Omega</button>
+  <button class="filter-btn" data-filter="Rolex">Rolex</button>
+  <button class="filter-btn" data-filter="Richard Mille">Richard Mille</button>
+  <button class="filter-btn" data-filter="Patek Philippe">Patek Philippe</button>
+  <button class="filter-btn" data-filter="Tag Heuer">TAG Heuer</button>
+  <div class="filter-separator"></div>
+  <span class="filter-count" id="filter-count">50 watches</span>
+</div>
+
+<!-- Grid -->
+<div class="collection-grid-wrap">
+  <div class="collection-grid-inner">
+    <div class="collection-watch-grid" id="collection-grid">
+      <!-- JS populated -->
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">ChronoVault</div>
+      <p class="footer-tagline">A sanctuary for the world's finest mechanical timepieces.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="brands.html" class="footer-link">Brands</a>
+        <a href="story.html" class="footer-link">Our Story</a>
+        <a href="favourites.html" class="footer-link">Favourites</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Brands</div>
+      <div class="footer-links">
+        <a href="brands.html#omega" class="footer-link">Omega</a>
+        <a href="brands.html#rolex" class="footer-link">Rolex</a>
+        <a href="brands.html#richard-mille" class="footer-link">Richard Mille</a>
+        <a href="brands.html#patek" class="footer-link">Patek Philippe</a>
+        <a href="brands.html#tag-heuer" class="footer-link">TAG Heuer</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-links">
+        <a href="contact.html" class="footer-link">Get in Touch</a>
+        <a href="mailto:hello@chronovault.com" class="footer-link">hello@chronovault.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 ChronoVault · All Rights Reserved</span>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div id="modal-overlay" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-img"><img src="" alt=""></div>
+    <div class="modal-body">
+      <div class="modal-brand"></div>
+      <div class="modal-name"></div>
+      <div class="modal-ref"></div>
+      <div class="modal-price"></div>
+      <div class="modal-divider"></div>
+      <div class="modal-specs"></div>
+      <div class="modal-divider"></div>
+      <p class="modal-desc"></p>
+      <div class="modal-divider"></div>
+      <div style="font-family:'Montserrat',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Where to Buy</div>
+      <div class="buy-links"></div>
+      <div class="modal-divider"></div>
+      <div style="font-family:'Montserrat',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Reviews</div>
+      <div class="reviews"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="js/watches-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let activeFilter = 'all';
+
+  function renderGrid(filter) {
+    const grid = document.getElementById('collection-grid');
+    const count = document.getElementById('filter-count');
+    const filtered = filter === 'all' ? watchesData : watchesData.filter(w => w.brand === filter);
+    grid.innerHTML = filtered.map(w => buildWatchCard(w)).join('');
+    if (count) count.textContent = `${filtered.length} watch${filtered.length !== 1 ? 'es' : ''}`;
+    grid.querySelectorAll('.watch-card').forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = `opacity 0.5s ease ${(i % 6) * 0.05}s, transform 0.5s ease ${(i % 6) * 0.05}s`;
+      requestAnimationFrame(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+    });
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderGrid(activeFilter);
+    });
+  });
+
+  // Handle URL search param
+  const urlParams = new URLSearchParams(window.location.search);
+  const searchQ = urlParams.get('search');
+  if (searchQ) {
+    const grid = document.getElementById('collection-grid');
+    const matches = watchesData.filter(w =>
+      w.name.toLowerCase().includes(searchQ.toLowerCase()) ||
+      w.brand.toLowerCase().includes(searchQ.toLowerCase())
+    );
+    grid.innerHTML = matches.map(w => buildWatchCard(w)).join('');
+    const count = document.getElementById('filter-count');
+    if (count) count.textContent = `${matches.length} results for "${searchQ}"`;
+  } else {
+    // Check if a brand filter was pre-set (from brands page)
+    const presetBrand = localStorage.getItem('cv_brand_filter');
+    if (presetBrand) {
+      localStorage.removeItem('cv_brand_filter');
+      const btn = document.querySelector(`.filter-btn[data-filter="${presetBrand}"]`);
+      if (btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = presetBrand;
+      }
+    }
+    renderGrid(activeFilter);
+  }
+</script>
+
+  <!-- =============================================
+       PREMIUM 3D · HOLOGRAPHIC · MAGNETIC ENGINE
+       ============================================= -->
+  <div id="cursor-glow"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── 1. Ambient cursor glow ── */
+    const glow = document.getElementById('cursor-glow');
+    let glowRaf;
+    document.addEventListener('mousemove', e => {
+      cancelAnimationFrame(glowRaf);
+      glowRaf = requestAnimationFrame(() => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top  = e.clientY + 'px';
+      });
+    });
+
+    /* ── 2. Watch-card 3D engine ── */
+    const MAX_TILT   = 14;
+    const IMG_TRAVEL = 8;
+
+    function buildOverlays(card) {
+      if (card.dataset.premiumInit) return;
+      card.dataset.premiumInit = '1';
+      card.style.transformStyle = 'preserve-3d';
+
+      const spec = document.createElement('div');
+      spec.className = 'card-specular';
+      card.appendChild(spec);
+
+      const holo = document.createElement('div');
+      holo.className = 'card-holo';
+      card.appendChild(holo);
+
+      const lbl = document.createElement('div');
+      lbl.className = 'card-depth-label';
+      lbl.textContent = 'ChronoVault';
+      card.appendChild(lbl);
+
+      const img  = card.querySelector('.watch-card-img img');
+      const grid = card.closest('.watch-grid, .collection-watch-grid');
+      let rafId, bounds;
+
+      card.addEventListener('mouseenter', () => {
+        bounds = card.getBoundingClientRect();
+        card.style.transition = 'box-shadow 0.35s ease, border-color 0.35s ease, filter 0.35s ease';
+        if (grid) grid.classList.add('has-hover');
+      });
+
+      card.addEventListener('mousemove', e => {
+        if (!bounds) bounds = card.getBoundingClientRect();
+        const x  = e.clientX - bounds.left;
+        const y  = e.clientY - bounds.top;
+        const dx = (x - bounds.width  / 2) / (bounds.width  / 2);
+        const dy = (y - bounds.height / 2) / (bounds.height / 2);
+
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          card.style.transform = `translateY(-10px) scale(1.025)`;
+
+          if (img) img.style.transform = `scale(1.1)`;
+
+          const lx = (x / bounds.width)  * 100;
+          const ly = (y / bounds.height) * 100;
+          spec.style.background =
+            `radial-gradient(circle at ${lx}% ${ly}%, ` +
+            `rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 30%, transparent 58%)`;
+          spec.style.opacity = '1';
+
+          const hue = 40 + dx * 40 + dy * 20;
+          holo.style.background =
+            `linear-gradient(${110 + dx * 25}deg, ` +
+            `hsla(${hue},90%,72%,0.07) 0%, ` +
+            `hsla(${hue+70},90%,72%,0.04) 40%, ` +
+            `hsla(${hue+140},90%,72%,0.07) 100%)`;
+          holo.style.opacity = '1';
+
+          card.style.borderColor = `rgba(201,168,76,${0.35 + Math.abs(dx) * 0.25})`;
+        });
+      });
+
+      card.addEventListener('mouseleave', () => {
+        cancelAnimationFrame(rafId);
+        card.style.transition =
+          'transform 0.65s cubic-bezier(0.16,1,0.3,1), ' +
+          'box-shadow 0.45s ease, border-color 0.45s ease, filter 0.4s ease';
+        card.style.transform   = '';
+        card.style.borderColor = '';
+        spec.style.opacity = '0';
+        holo.style.opacity = '0';
+        if (img) img.style.transform = '';
+        bounds = null;
+        if (grid) setTimeout(() => grid.classList.remove('has-hover'), 200);
+      });
+
+      /* Magnetic pull within 160px */
+      const MAG_RADIUS = 160, MAG_STRENGTH = 0.1;
+      document.addEventListener('mousemove', e => {
+        if (card.matches(':hover')) return;
+        const r  = card.getBoundingClientRect();
+        const cx = r.left + r.width  / 2;
+        const cy = r.top  + r.height / 2;
+        const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+        if (dist < MAG_RADIUS) {
+          const force = (1 - dist / MAG_RADIUS) * MAG_STRENGTH;
+          card.style.transform = `translate(${(e.clientX - cx) * force}px, ${(e.clientY - cy) * force}px)`;
+          card.style.transition = 'transform 0.3s ease';
+        } else if (card.style.transform && !card.style.transform.includes('perspective')) {
+          card.style.transform = '';
+        }
+      });
+    }
+
+    function initAll() {
+      document.querySelectorAll('.watch-card').forEach(buildOverlays);
+    }
+    initAll();
+
+    const mo = new MutationObserver(initAll);
+    const collGrid = document.getElementById('collection-grid');
+    if (collGrid) mo.observe(collGrid, { childList: true, subtree: true });
+
+  })();
+  </script>
+</body>
+</html>

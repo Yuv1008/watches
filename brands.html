@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brands — ChronoVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="loader"><div class="loader-logo">ChronoVault</div><div class="loader-bar"></div></div>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="collection.html" class="nav-link">Collection</a>
+    <a href="brands.html" class="nav-link" style="color:var(--gold)">Brands</a>
+  </div>
+  <a href="index.html" class="nav-logo">Chrono<span>Vault</span></a>
+  <div class="nav-right">
+    <a href="story.html" class="nav-link">Story</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <button class="nav-icon-btn search-btn"><i class="fas fa-search"></i></button>
+    <a href="favourites.html" class="nav-icon-btn"><i class="far fa-heart"></i><span class="fav-count">0</span></a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <button class="mobile-nav-close"><i class="fas fa-times"></i></button>
+  <a href="collection.html" class="nav-link">Collection</a>
+  <a href="brands.html" class="nav-link">Brands</a>
+  <a href="story.html" class="nav-link">Story</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="favourites.html" class="nav-link">Favourites</a>
+</div>
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" class="search-input" placeholder="Search watches, brands…">
+    <button class="search-close"><i class="fas fa-times"></i></button>
+    <p class="search-hint">Press Enter to search · Esc to close</p>
+  </div>
+</div>
+
+<!-- Page Header -->
+<div class="page-header" data-text="BRANDS" style="padding-bottom:60px">
+  <div class="section-label" style="justify-content:center;margin-bottom:12px">Five Maisons</div>
+  <h1 class="section-title" style="font-size:clamp(2.5rem,5vw,4.5rem)">The <em>Houses</em></h1>
+  <p style="color:var(--white-70);max-width:540px;margin:16px auto 0;line-height:1.8;font-size:0.95rem">Five watchmaking dynasties, each with a distinct philosophy, unmistakable signature, and century-spanning legacy of excellence.</p>
+</div>
+
+<!-- Brand Rows -->
+<div style="background:var(--bg)">
+<div class="brands-section">
+
+  <!-- OMEGA -->
+  <div id="omega" class="brand-row">
+    <div class="brand-row-img reveal-left">
+      <img src="assets/img/omega-speedmaster.jpg" alt="Omega">
+      <div class="brand-founded">1848</div>
+    </div>
+    <div class="brand-row-info reveal-right">
+      <div class="brand-country"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:6px"></i> La Chaux-de-Fonds, Switzerland</div>
+      <div class="brand-row-name">Omega</div>
+      <div class="brand-row-est">Est. 1848 · Master Chronometers</div>
+      <p class="brand-row-desc">Louis Brandt founded Omega in 1848 with a single ambition: to produce the world's finest watches. Over 175 years later, that ambition is etched into every Master Chronometer the brand creates. Omega accompanied man to the Moon, descended to the ocean's deepest trenches, and served as the official timekeeper of the Olympic Games. From the Seamaster's diving heritage to the Speedmaster's space legacy, every Omega line carries a chapter of human achievement.</p>
+      <div class="brand-tags">
+        <span class="brand-tag">Co-Axial</span>
+        <span class="brand-tag">Master Chronometer</span>
+        <span class="brand-tag">Moon Watch</span>
+        <span class="brand-tag">James Bond</span>
+        <span class="brand-tag">Olympic Timekeeper</span>
+      </div>
+      <a href="collection.html" onclick="localStorage.setItem('cv_brand_filter','Omega')" class="btn-primary"><span>View Omega Collection</span></a>
+    </div>
+  </div>
+
+  <!-- ROLEX -->
+  <div id="rolex" class="brand-row reverse">
+    <div class="brand-row-img reveal-right">
+      <img src="assets/img/submarine.jpg" alt="Rolex">
+      <div class="brand-founded">1905</div>
+    </div>
+    <div class="brand-row-info reveal-left">
+      <div class="brand-country"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:6px"></i> Geneva, Switzerland</div>
+      <div class="brand-row-name">Rolex</div>
+      <div class="brand-row-est">Est. 1905 · The Crown</div>
+      <p class="brand-row-desc">Hans Wilsdorf registered Rolex in 1908, and within two decades it had conquered every frontier — sea, land, and sky. The Oyster case (the world's first waterproof watch case), the Perpetual rotor, the Datejust, the Submariner, the Daytona: Rolex's innovations define the modern wristwatch. No other brand has so thoroughly shaped popular culture. To wear a Rolex is to wear the very symbol of achievement.</p>
+      <div class="brand-tags">
+        <span class="brand-tag">Oyster Case</span>
+        <span class="brand-tag">Perpetual Rotor</span>
+        <span class="brand-tag">Submariner</span>
+        <span class="brand-tag">Daytona</span>
+        <span class="brand-tag">Status Symbol</span>
+      </div>
+      <a href="collection.html" onclick="localStorage.setItem('cv_brand_filter','Rolex')" class="btn-primary"><span>View Rolex Collection</span></a>
+    </div>
+  </div>
+
+  <!-- RICHARD MILLE -->
+  <div id="richard-mille" class="brand-row">
+    <div class="brand-row-img reveal-left">
+      <img src="assets/img/Nadal.webp" alt="Richard Mille">
+      <div class="brand-founded">2001</div>
+    </div>
+    <div class="brand-row-info reveal-right">
+      <div class="brand-country"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:6px"></i> Les Breuleux, Switzerland</div>
+      <div class="brand-row-name">Richard<br>Mille</div>
+      <div class="brand-row-est">Est. 2001 · No Compromises</div>
+      <p class="brand-row-desc">Founded in 2001 by Richard Mille and Dominique Guenat, Richard Mille disrupted watchmaking like nothing before it. Borrowing materials from Formula 1, aviation, and aerospace — NTPT Carbon, LITAL alloy, Quartz TPT — Richard Mille creates watches worn by Rafael Nadal at Roland Garros, Bubba Watson at Augusta, and Felipe Massa at 200mph. Featherlight, shockproof, extraordinary: these are not watches, they are marvels of applied physics.</p>
+      <div class="brand-tags">
+        <span class="brand-tag">NTPT Carbon</span>
+        <span class="brand-tag">Tourbillon</span>
+        <span class="brand-tag">Sports Watches</span>
+        <span class="brand-tag">F1 Materials</span>
+        <span class="brand-tag">Ultra-Light</span>
+      </div>
+      <a href="collection.html" onclick="localStorage.setItem('cv_brand_filter','Richard Mille')" class="btn-primary"><span>View Richard Mille Collection</span></a>
+    </div>
+  </div>
+
+  <!-- PATEK PHILIPPE -->
+  <div id="patek" class="brand-row reverse">
+    <div class="brand-row-img reveal-right">
+      <img src="assets/img/PP.webp" alt="Patek Philippe">
+      <div class="brand-founded">1839</div>
+    </div>
+    <div class="brand-row-info reveal-left">
+      <div class="brand-country"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:6px"></i> Geneva, Switzerland</div>
+      <div class="brand-row-name">Patek<br>Philippe</div>
+      <div class="brand-row-est">Est. 1839 · The Pinnacle</div>
+      <p class="brand-row-desc">Founded in Geneva in 1839, Patek Philippe is — by almost universal consent — the greatest watchmaker on earth. Still family-owned after 185 years, every Patek is made by hand in Geneva, with no component outsourced. The Nautilus, the Calatrava, the annual calendar, the perpetual calendar: Patek invented or perfected them all. Their legendary advertising copy says it best: "You never actually own a Patek Philippe. You merely look after it for the next generation."</p>
+      <div class="brand-tags">
+        <span class="brand-tag">Grand Complications</span>
+        <span class="brand-tag">Perpetual Calendar</span>
+        <span class="brand-tag">Nautilus</span>
+        <span class="brand-tag">Family-Owned</span>
+        <span class="brand-tag">Geneva Seal</span>
+      </div>
+      <a href="collection.html" onclick="localStorage.setItem('cv_brand_filter','Patek Philippe')" class="btn-primary"><span>View Patek Philippe Collection</span></a>
+    </div>
+  </div>
+
+  <!-- TAG HEUER -->
+  <div id="tag-heuer" class="brand-row">
+    <div class="brand-row-img reveal-left">
+      <img src="assets/img/monaco.jpg" alt="TAG Heuer">
+      <div class="brand-founded">1860</div>
+    </div>
+    <div class="brand-row-info reveal-right">
+      <div class="brand-country"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:6px"></i> La Chaux-de-Fonds, Switzerland</div>
+      <div class="brand-row-name">TAG<br>Heuer</div>
+      <div class="brand-row-est">Est. 1860 · Don't Crack Under Pressure</div>
+      <p class="brand-row-desc">Édouard Heuer founded his workshop in 1860, pioneering the oscillating pinion and some of the first automobile dashboards with precision timing instruments. TAG Heuer forged its identity in the fire of motorsport — the Monaco worn by Steve McQueen, the Carrera designed for rally drivers, the Formula 1 celebrating F1's greatest moments. Avant-garde, athletic, and technically daring, TAG Heuer is the watch of champions who refuse to settle.</p>
+      <div class="brand-tags">
+        <span class="brand-tag">Motorsport</span>
+        <span class="brand-tag">Monaco</span>
+        <span class="brand-tag">Carrera</span>
+        <span class="brand-tag">Steve McQueen</span>
+        <span class="brand-tag">Chronograph Pioneer</span>
+      </div>
+      <a href="collection.html" onclick="localStorage.setItem('cv_brand_filter','Tag Heuer')" class="btn-primary"><span>View TAG Heuer Collection</span></a>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">ChronoVault</div>
+      <p class="footer-tagline">Five legendary maisons. Fifty extraordinary watches. One destination.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="collection.html" class="footer-link">Collection</a>
+        <a href="story.html" class="footer-link">Our Story</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Brands</div>
+      <div class="footer-links">
+        <a href="#omega" class="footer-link">Omega</a>
+        <a href="#rolex" class="footer-link">Rolex</a>
+        <a href="#richard-mille" class="footer-link">Richard Mille</a>
+        <a href="#patek" class="footer-link">Patek Philippe</a>
+        <a href="#tag-heuer" class="footer-link">TAG Heuer</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-links">
+        <a href="contact.html" class="footer-link">Get in Touch</a>
+        <a href="mailto:hello@chronovault.com" class="footer-link">hello@chronovault.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 ChronoVault · All Rights Reserved</span>
+  </div>
+</footer>
+
+<script src="js/watches-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story — ChronoVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ===== STORY PAGE EXTRAS ===== */
+
+    /* Sticky video scrollytelling */
+    .scrolly-section {
+      position: relative;
+      background: var(--bg);
+    }
+    .scrolly-sticky {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      overflow: hidden;
+      z-index: 0;
+    }
+    .scrolly-video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45) contrast(1.1) saturate(0.7);
+    }
+    .scrolly-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(5,5,5,0.85) 30%, rgba(5,5,5,0.3) 70%, transparent);
+    }
+    .scrolly-text-panel {
+      position: absolute;
+      left: 80px;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 520px;
+      z-index: 2;
+    }
+    .scrolly-panels {
+      position: relative;
+      z-index: 1;
+      margin-top: calc(-100vh + var(--nav-h));
+      pointer-events: none;
+    }
+    .scrolly-panel {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 80px;
+      pointer-events: none;
+    }
+    .scrolly-panel-content {
+      max-width: 500px;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .scrolly-panel-content.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .scrolly-panel-num {
+      font-family: var(--ff-display);
+      font-size: 6rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(201,168,76,0.08);
+      margin-bottom: -30px;
+    }
+    .scrolly-panel-title {
+      font-family: var(--ff-heading);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .scrolly-panel-text {
+      font-size: 0.98rem;
+      line-height: 1.9;
+      color: var(--white-70);
+    }
+
+    /* Watch image parallax section */
+    .parallax-watches {
+      position: relative;
+      height: 70vh;
+      overflow: hidden;
+    }
+    .parallax-watches img {
+      width: 100%;
+      height: 130%;
+      object-fit: cover;
+      object-position: center;
+      position: absolute;
+      top: -15%;
+      filter: brightness(0.55) contrast(1.1) saturate(0.8);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    .parallax-watches-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(5,5,5,0.3), rgba(5,5,5,0.7));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .parallax-quote {
+      text-align: center;
+      padding: 0 40px;
+    }
+    .parallax-quote blockquote {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .parallax-quote cite {
+      font-family: var(--ff-accent);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    /* Team / Values grid */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 60px;
+    }
+    .value-card {
+      padding: 36px 28px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 4px;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .value-card:hover { border-color: var(--gold-border); background: var(--gold-dim); }
+    .value-card:hover::before { opacity: 1; }
+    .value-icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .value-title {
+      font-family: var(--ff-heading);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .value-text { font-size: 0.88rem; line-height: 1.8; color: var(--white-70); }
+
+    @media(max-width:900px) {
+      .scrolly-text-panel { left: 32px; max-width: 90%; }
+      .scrolly-panel { padding: 0 32px; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width:600px) { .values-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="loader"><div class="loader-logo">ChronoVault</div><div class="loader-bar"></div></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="collection.html" class="nav-link">Collection</a>
+    <a href="brands.html" class="nav-link">Brands</a>
+  </div>
+  <a href="index.html" class="nav-logo">Chrono<span>Vault</span></a>
+  <div class="nav-right">
+    <a href="story.html" class="nav-link" style="color:var(--gold)">Story</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <button class="nav-icon-btn search-btn"><i class="fas fa-search"></i></button>
+    <a href="favourites.html" class="nav-icon-btn"><i class="far fa-heart"></i><span class="fav-count">0</span></a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-overlay"></div>
+<div class="mobile-nav">
+  <button class="mobile-nav-close"><i class="fas fa-times"></i></button>
+  <a href="collection.html" class="nav-link">Collection</a>
+  <a href="brands.html" class="nav-link">Brands</a>
+  <a href="story.html" class="nav-link">Story</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="favourites.html" class="nav-link">Favourites</a>
+</div>
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" class="search-input" placeholder="Search watches, brands…">
+    <button class="search-close"><i class="fas fa-times"></i></button>
+    <p class="search-hint">Press Enter to search · Esc to close</p>
+  </div>
+</div>
+
+<!-- ===== STORY HERO ===== -->
+<section class="story-hero">
+  <div class="story-hero-bg"></div>
+  <!-- Animated background dots -->
+  <canvas id="story-hero-canvas" style="position:absolute;inset:0;z-index:0;opacity:0.4;pointer-events:none"></canvas>
+  <div class="story-hero-content" style="z-index:1">
+    <div class="section-label" style="justify-content:center;margin-bottom:24px;opacity:0;animation:fadeInUp 1s 0.3s forwards">
+      Our Story
+    </div>
+    <h1 class="story-hero-title" style="opacity:0;animation:fadeInUp 1s 0.6s forwards">
+      Guardians of<br><em>Time</em>
+    </h1>
+    <p style="font-family:'Inter',sans-serif;font-size:1rem;color:var(--white-70);max-width:560px;margin:24px auto 0;line-height:1.9;opacity:0;animation:fadeInUp 1s 0.9s forwards">
+      ChronoVault was born from a singular obsession: the belief that a mechanical watch is the most extraordinary object a human being can create — and that it deserves an equally extraordinary home.
+    </p>
+  </div>
+</section>
+
+<!-- ===== SCROLLYTELLING: VIDEO + PANELS ===== -->
+<div class="scrolly-section">
+  <!-- Sticky video background -->
+  <div class="scrolly-sticky">
+    <video class="scrolly-video" autoplay muted loop playsinline id="story-video">
+      <source src="assets/video/story-video.mp4" type="video/mp4">
+    </video>
+    <div class="scrolly-overlay"></div>
+    <!-- Dynamic text that changes per panel -->
+    <div class="scrolly-text-panel" id="scrolly-live-text">
+      <div class="section-label" id="live-label">Chapter One</div>
+      <h2 id="live-title" class="section-title">The Beginning</h2>
+      <p id="live-text" class="section-desc"></p>
+    </div>
+  </div>
+
+  <!-- Scroll-driven panels (invisible spacers that trigger text changes) -->
+  <div class="scrolly-panels" id="scrolly-panels">
+    <div class="scrolly-panel" data-label="Chapter One" data-title="The Obsession" data-text="ChronoVault began with a single Omega Speedmaster — the same calibre that rode to the Moon in 1969. Its owner, a young collector, understood something profound: a great watch is not a purchase. It is a relationship with time itself.">
+    </div>
+    <div class="scrolly-panel" data-label="Chapter Two" data-title="Five Maisons" data-text="We chose our five houses with deliberate care. Omega for its adventure. Rolex for its legend. Richard Mille for its audacity. Patek Philippe for its transcendence. TAG Heuer for its spirit. Together, they form the complete spectrum of what horology can be.">
+    </div>
+    <div class="scrolly-panel" data-label="Chapter Three" data-title="The Curation" data-text="Every watch in the ChronoVault collection has been personally selected against a ruthless standard: historical significance, mechanical innovation, design brilliance, and the ineffable quality we call soul. Fifty pieces made the cut. Ten thousand were considered.">
+    </div>
+    <div class="scrolly-panel" data-label="Chapter Four" data-title="Our Mission" data-text="We are not a store. We are a sanctuary — a place where the art of mechanical timekeeping is celebrated, contextualised, and passed forward. Every piece you discover here carries a story older than you are and a movement that will outlive us both.">
+    </div>
+  </div>
+</div>
+
+<!-- ===== PARALLAX: WATCH COLLECTION IMAGE ===== -->
+<div class="parallax-watches" id="parallax-section">
+  <img src="assets/img/watches-collection.jpg" alt="Watch Collection" id="parallax-img">
+  <div class="parallax-watches-overlay">
+    <div class="parallax-quote reveal">
+      <blockquote>"You never actually own a Patek Philippe.<br>You merely look after it for the next generation."</blockquote>
+      <cite>— Patek Philippe, on the nature of legacy</cite>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTERS ===== -->
+<div style="background:var(--bg)">
+  <div class="story-chapters" style="max-width:900px;margin:0 auto;padding:80px 40px">
+
+    <div class="story-chapter reveal">
+      <div class="chapter-number">01</div>
+      <h2 class="chapter-title">Why Mechanical Watches?</h2>
+      <div class="chapter-body">
+        <p>In an age of atomic clocks, GPS synchronisation, and quartz oscillators accurate to a billionth of a second, the mechanical watch is objectively unnecessary. It gains or loses a few seconds a day. It requires winding. It costs a fortune to service.</p>
+        <p>And yet, <strong>nothing else feels like it</strong>. Nothing else connects your wrist to the minds of watchmakers who spent years perfecting a component smaller than a grain of rice, moving at 28,800 vibrations per hour, for the sole purpose of measuring the passage of something we can never truly understand.</p>
+        <div class="chapter-highlight">
+          "A mechanical watch is the only machine that does nothing a phone cannot do better — and yet we cannot imagine a world without it."
+          <span>That paradox is the point.</span>
+        </div>
+        <p>ChronoVault exists for those who feel this. Not those who wear watches to tell the time, but those who wear them because a watch <em>tells you something about the person wearing it</em> — their values, their history, their taste.</p>
+      </div>
+    </div>
+
+    <div class="story-chapter reveal">
+      <div class="chapter-number">02</div>
+      <h2 class="chapter-title">The Art of Selection</h2>
+      <div class="chapter-body">
+        <p>To build a collection of fifty watches that genuinely represents the summit of horological achievement — across five houses with radically different philosophies — is an exercise in rigorous taste-making.</p>
+        <p>We began with the icons. The Omega Speedmaster that orbited the Moon. The Rolex Submariner that set every dive-watch standard for seventy years. The Patek Philippe Nautilus that made sports watches prestigious. The TAG Heuer Monaco that a king of cool strapped to his wrist on a film set and changed cinema forever. The Richard Mille RM 027 that <strong>Rafael Nadal wore to win Roland Garros</strong>.</p>
+        <p>Then we went deeper. Rarer complications. More obscure references. The pieces that true collectors seek because they understand something the market has not yet priced in.</p>
+        <div class="chapter-highlight">
+          "Every watch in this vault passed a single test: does it <span>deserve to exist?</span> Does it justify the decades of skill invested in it?"
+        </div>
+      </div>
+    </div>
+
+    <div class="story-chapter reveal">
+      <div class="chapter-number">03</div>
+      <h2 class="chapter-title">A Legacy for Tomorrow</h2>
+      <div class="chapter-body">
+        <p>The watches we carry are not consumer goods. They are objects with lives of their own — pre-lives in the manufacture, and long after-lives in the hands of future owners we will never meet.</p>
+        <p>A Patek Philippe that leaves this vault today may be sold at auction in 2075 for twenty times its current value. A Rolex Daytona passed down through generations. A Richard Mille in a museum case somewhere, under lights, with a placard explaining what the twenty-first century valued.</p>
+        <p>We take the responsibility of curation seriously because we understand that <strong>what we choose to celebrate shapes what survives</strong>. In a world of infinite objects, the curator's job is the most important job of all.</p>
+        <div class="chapter-highlight">
+          "ChronoVault is not about selling watches.<br>It is about <span>preserving a craft</span> that exists at the edge of human capability."
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TIMELINE ===== -->
+<div class="story-timeline">
+  <div class="timeline-inner">
+    <div class="timeline-title reveal">
+      <div class="section-label" style="justify-content:center;margin-bottom:12px">Milestones</div>
+      <h2 class="section-title">Our <em>Journey</em></h2>
+    </div>
+    <div class="timeline-items">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-text">
+          <h4>ChronoVault Founded</h4>
+          <p>Born from a collector's obsession. The vault opens with fifty timepieces, five maisons, and one unwavering standard of excellence.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-1">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-text">
+          <h4>First Curation Complete</h4>
+          <p>After evaluating over ten thousand references, fifty watches achieve the standard. The collection is locked.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-2">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-text">
+          <h4>The Community Grows</h4>
+          <p>Collectors across thirty countries discover ChronoVault. The favourites feature launches, letting collectors curate their own wish lists.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-3">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-text">
+          <h4>Digital Vault Expands</h4>
+          <p>New partnerships with authorised dealers. Full provenance documentation for every piece. ChronoVault becomes the reference destination.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VALUES ===== -->
+<div style="background:var(--bg);padding:80px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="reveal" style="text-align:center;margin-bottom:60px">
+      <div class="section-label" style="justify-content:center;margin-bottom:12px">What We Stand For</div>
+      <h2 class="section-title">Our <em>Values</em></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal delay-1">
+        <div class="value-icon"><i class="fas fa-gem"></i></div>
+        <div class="value-title">Uncompromising Quality</div>
+        <p class="value-text">Every watch we feature is the result of years — sometimes decades — of refinement. We do not carry anything we would not be proud to wear ourselves.</p>
+      </div>
+      <div class="value-card reveal delay-2">
+        <div class="value-icon"><i class="fas fa-book-open"></i></div>
+        <div class="value-title">Deep Context</div>
+        <p class="value-text">A watch without its story is just a machine. We provide the historical, technical, and cultural context that transforms ownership into connoisseurship.</p>
+      </div>
+      <div class="value-card reveal delay-3">
+        <div class="value-icon"><i class="fas fa-infinity"></i></div>
+        <div class="value-title">Long-Term Thinking</div>
+        <p class="value-text">We think in generations, not quarters. Every piece in the vault is selected for its ability to appreciate — financially, culturally, and emotionally — over time.</p>
+      </div>
+      <div class="value-card reveal delay-2">
+        <div class="value-icon"><i class="fas fa-handshake"></i></div>
+        <div class="value-title">Trust &amp; Transparency</div>
+        <p class="value-text">All pricing, provenance, and specifications are presented with complete honesty. The collector's trust is our most valuable possession.</p>
+      </div>
+      <div class="value-card reveal delay-3">
+        <div class="value-icon"><i class="fas fa-users"></i></div>
+        <div class="value-title">Community</div>
+        <p class="value-text">ChronoVault is more than a catalogue. It is a gathering point for those who understand why mechanical horology matters in a digital world.</p>
+      </div>
+      <div class="value-card reveal delay-4">
+        <div class="value-icon"><i class="fas fa-cog"></i></div>
+        <div class="value-title">Technical Mastery</div>
+        <p class="value-text">We know these watches from the inside out — every complication, every calibre, every material. This depth of knowledge informs every word we write.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CTA ===== -->
+<div style="background:var(--surface);padding:100px 40px;text-align:center;border-top:1px solid var(--glass-border)">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center;margin-bottom:16px">Ready to Begin?</div>
+    <h2 class="section-title" style="margin-bottom:16px">Enter the <em>Vault</em></h2>
+    <p style="color:var(--white-70);max-width:480px;margin:0 auto 40px;line-height:1.8">Fifty extraordinary timepieces are waiting. Each one has a story. All of them are remarkable.</p>
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
+      <a href="collection.html" class="btn-primary"><span>Explore Collection</span></a>
+      <a href="contact.html" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">ChronoVault</div>
+      <p class="footer-tagline">A sanctuary for the world's finest mechanical timepieces.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="collection.html" class="footer-link">Collection</a>
+        <a href="brands.html" class="footer-link">Brands</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Brands</div>
+      <div class="footer-links">
+        <a href="brands.html#omega" class="footer-link">Omega</a>
+        <a href="brands.html#rolex" class="footer-link">Rolex</a>
+        <a href="brands.html#richard-mille" class="footer-link">Richard Mille</a>
+        <a href="brands.html#patek" class="footer-link">Patek Philippe</a>
+        <a href="brands.html#tag-heuer" class="footer-link">TAG Heuer</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-links">
+        <a href="contact.html" class="footer-link">Get in Touch</a>
+        <a href="mailto:hello@chronovault.com" class="footer-link">hello@chronovault.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 ChronoVault · All Rights Reserved</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  /* ===== SCROLLYTELLING ===== */
+  const panels = document.querySelectorAll('.scrolly-panel');
+  const liveLabel = document.getElementById('live-label');
+  const liveTitle = document.getElementById('live-title');
+  const liveText  = document.getElementById('live-text');
+  const liveTextPanel = document.getElementById('scrolly-live-text');
+
+  // Feed the first panel immediately
+  if (panels[0]) {
+    liveLabel.textContent = panels[0].dataset.label;
+    liveTitle.textContent = panels[0].dataset.title;
+    liveText.textContent  = panels[0].dataset.text;
+  }
+
+  const panelObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const d = entry.target.dataset;
+        // Fade out
+        liveTextPanel.style.opacity = '0';
+        liveTextPanel.style.transform = 'translateX(-20px)';
+        setTimeout(() => {
+          liveLabel.textContent = d.label;
+          liveTitle.textContent = d.title;
+          liveText.textContent  = d.text;
+          // Fade in
+          liveTextPanel.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          liveTextPanel.style.opacity = '1';
+          liveTextPanel.style.transform = 'translateX(0)';
+        }, 250);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  panels.forEach(p => panelObserver.observe(p));
+
+  /* ===== PARALLAX IMAGE ===== */
+  const parallaxImg = document.getElementById('parallax-img');
+  function updateParallax() {
+    if (!parallaxImg) return;
+    const section = document.getElementById('parallax-section');
+    const rect = section.getBoundingClientRect();
+    const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+    const offset = (progress - 0.5) * 80;
+    parallaxImg.style.transform = `translateY(${offset}px)`;
+  }
+  window.addEventListener('scroll', updateParallax, { passive: true });
+  updateParallax();
+
+  /* ===== TINY PARTICLE CANVAS FOR STORY HERO ===== */
+  const storyCanvas = document.getElementById('story-hero-canvas');
+  if (storyCanvas) {
+    const ctx = storyCanvas.getContext('2d');
+    storyCanvas.width = window.innerWidth;
+    storyCanvas.height = window.innerHeight;
+
+    const dots = Array.from({ length: 120 }, () => ({
+      x: Math.random() * storyCanvas.width,
+      y: Math.random() * storyCanvas.height,
+      r: Math.random() * 1.5 + 0.3,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      a: Math.random() * 0.6 + 0.2,
+    }));
+
+    function drawStoryDots() {
+      ctx.clearRect(0, 0, storyCanvas.width, storyCanvas.height);
+      dots.forEach(d => {
+        d.x += d.vx; d.y += d.vy;
+        if (d.x < 0) d.x = storyCanvas.width;
+        if (d.x > storyCanvas.width) d.x = 0;
+        if (d.y < 0) d.y = storyCanvas.height;
+        if (d.y > storyCanvas.height) d.y = 0;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(201,168,76,${d.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStoryDots);
+    }
+    drawStoryDots();
+    window.addEventListener('resize', () => {
+      storyCanvas.width = window.innerWidth;
+      storyCanvas.height = window.innerHeight;
+    });
+  }
+</script>
+</body>
+</html>
